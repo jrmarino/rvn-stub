@@ -12,6 +12,7 @@
 #include <sys/stat.h>
 #include <sys/utsname.h>
 #include <sys/wait.h>
+#include <sys/param.h>
 
 #include <archive.h>
 #include <archive_entry.h>
