@@ -156,7 +156,7 @@ write_text(const char *path, const char *text)
 }
 
 static void
-run(char *const argv[])
+run(const char *const argv[])
 {
 	int st;
 	pid_t pid = fork();
@@ -164,7 +164,7 @@ run(char *const argv[])
 	if (pid < 0)
 		err(1, "fork");
 	if (pid == 0) {
-		execv(argv[0], argv);
+		execv(argv[0], __DECONST(char *const *, argv));
 		_exit(127);
 	}
 	if (waitpid(pid, &st, 0) < 0)
@@ -385,9 +385,9 @@ bootstrap(void)
 	/* the no-verify decision applies to the bootstrap downloads only */
 	unsetenv("SSL_NO_VERIFY_PEER");
 
-	run((char *const[]){ RVN, "-o", abiopt, "catalog", "--force", NULL });
+	run((const char *const[]){ RVN, "-o", abiopt, "catalog", "--force", NULL });
 	unlink(LOCAL_CONF);
-	run((char *const[]){ RVN, "-o", abiopt, "install", "-y",
+	run((const char *const[]){ RVN, "-o", abiopt, "install", "-y",
 	    "rvn~set", "nss~caroot~std", NULL });
 	override_rvn_conf(abi);
 
